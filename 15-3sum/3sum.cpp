@@ -1,34 +1,47 @@
+
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
         vector<vector<int>> res;
+        int n = nums.size();
+
         sort(nums.begin(), nums.end());
 
-        for (int i = 0; i < nums.size(); i++) {
-            if (i > 0 && nums[i] == nums[i-1]) {
+        for(int i = 0; i < n - 2; i++) {
+
+            // Skip duplicate elements for i
+            if(i > 0 && nums[i] == nums[i - 1])
                 continue;
-            }
-            
-            int j = i + 1;
-            int k = nums.size() - 1;
 
-            while (j < k) {
-                int total = nums[i] + nums[j] + nums[k];
+            int l = i + 1;
+            int r = n - 1;
 
-                if (total > 0) {
-                    k--;
-                } else if (total < 0) {
-                    j++;
-                } else {
-                    res.push_back({nums[i], nums[j], nums[k]});
-                    j++;
+            while(l < r) {
+                int sum = nums[i] + nums[l] + nums[r];
 
-                    while (nums[j] == nums[j-1] && j < k) {
-                        j++;
-                    }
+                if(sum == 0) {
+                    res.push_back({nums[i], nums[l], nums[r]});
+
+                    // Skip duplicate left elements
+                    while(l < r && nums[l] == nums[l + 1])
+                        l++;
+
+                    // Skip duplicate right elements
+                    while(l < r && nums[r] == nums[r - 1])
+                        r--;
+
+                    l++;
+                    r--;
+                }
+                else if(sum > 0) {
+                    r--;
+                }
+                else {
+                    l++;
                 }
             }
         }
-        return res;        
+
+        return res;
     }
 };
